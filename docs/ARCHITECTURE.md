@@ -2,21 +2,28 @@
 
 ## Objetivo
 
-Construir uma plataforma única de aprendizagem. Organização, materiais, tutor, prática, diagnóstico e revisão devem compartilhar identidade, dados acadêmicos e histórico de eventos. Não serão seis produtos independentes ligados por atalhos.
+Construir uma plataforma web única de aprendizagem. Organização, materiais, tutor, prática, diagnóstico e revisão devem compartilhar identidade, dados acadêmicos e histórico de eventos. Não serão seis produtos independentes ligados por atalhos.
+
+## Estado implementado — versão 0.2.0
+
+A aplicação Next.js já contém uma interface responsiva com navegação entre painel, organização, biblioteca de anotações, tutor demonstrativo, prática com questões de exemplo, revisão por cartões e progresso local.
+
+Nesta etapa, tarefas, anotações, respostas e cartões são guardados no localStorage do navegador. Não há autenticação, sincronização entre dispositivos, persistência no servidor, upload de documentos ou integração com IA. O tutor informa claramente que a integração ainda está pendente. Esta versão é um protótipo funcional de interface, não um ambiente pronto para dados reais de estudantes.
 
 ## Arquitetura-alvo
 
-A primeira versão será um monólito modular:
+A primeira versão conectada será um monólito modular:
 
 - **Aplicação web:** Next.js App Router, React e TypeScript.
 - **Domínio:** módulos organizados por contexto de negócio, com regras fora dos componentes visuais.
-- **Persistência:** PostgreSQL.
-- **Acesso a dados:** camada de repositórios/serviços, com validação de entrada.
-- **IA:** adaptadores no servidor para provedores substituíveis; prompts versionados e saídas estruturadas validadas.
+- **Persistência:** PostgreSQL com migrações versionadas.
+- **Acesso a dados:** camada de repositórios/serviços e validação de entrada.
+- **Autenticação:** sessões seguras, autorização no servidor e isolamento por usuário.
+- **IA:** adaptadores server-side para provedores substituíveis; prompts versionados e saídas estruturadas validadas.
 - **Arquivos:** armazenamento privado com autorização por usuário, limites de tamanho e verificação de tipo.
 - **Qualidade:** testes unitários, integração e ponta a ponta; CI em pull requests.
 
-A escolha por monólito modular reduz a complexidade operacional no início e mantém fronteiras claras para uma futura extração de serviços, caso métricas reais justifiquem.
+O monólito modular reduz a complexidade operacional no início e mantém fronteiras claras para uma futura extração de serviços, caso métricas reais justifiquem.
 
 ## Módulos de domínio
 
