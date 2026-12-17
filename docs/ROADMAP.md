@@ -1,56 +1,57 @@
 # Roadmap
 
-O roadmap descreve entregas verificáveis. Uma etapa só muda para concluída depois de implementação, revisão e testes.
+Uma etapa só será marcada como concluída após implementação, revisão e testes.
 
-## Etapa 0 — Fundação
-- [x] Criar repositório independente.
-- [x] Registrar visão, princípios, arquitetura inicial e roadmap.
-- [x] Criar aplicação web Next.js.
-- [x] Criar interface responsiva e navegação principal.
-- [ ] Validar build, lint e tipos em ambiente de execução.
-- [ ] Configurar CI e confirmar execução bem-sucedida.
+## Etapa 0 — Fundação e interface
+- [x] Repositório independente e scaffold Next.js.
+- [x] Interface responsiva e navegação.
+- [x] Painel, tarefas, materiais, prática, cartões e progresso demonstrativos.
 
-## Etapa 1 — Protótipo de aprendizagem
-- [x] Painel inicial e navegação entre áreas.
-- [x] Organização local: criar, concluir e excluir tarefas.
-- [x] Biblioteca local de anotações.
-- [x] Questões demonstrativas com feedback.
-- [x] Revisão demonstrativa com cartões.
-- [x] Painel de progresso baseado em dados locais.
-- [x] Interface de tutor com indicação explícita de integração pendente.
+## Etapa 1 — Publicação e backend inicial
+- [x] Configurar exportação estática para GitHub Pages.
+- [x] Criar workflow de publicação.
+- [x] Criar API Cloudflare Workers.
+- [x] Criar migração inicial D1.
+- [x] Implementar autenticação por token e derivação de senha PBKDF2.
+- [x] Implementar tarefas, materiais e sincronização por usuário.
+- [x] Implementar endpoint de tutor com chave server-side.
+- [x] Manter cadastro público desativado por padrão.
+- [ ] Confirmar CI, lint, typecheck e build bem-sucedidos.
+- [ ] Implantar e testar API e banco na conta Cloudflare.
+- [ ] Publicar e verificar o site Pages.
 
-## Etapa 2 — Base segura e persistência
-- [ ] Definir autenticação e sessões.
-- [ ] Definir PostgreSQL, migrações e modelo inicial.
-- [ ] Implementar perfil acadêmico.
-- [ ] Implementar isolamento de dados por usuário.
-- [ ] Implementar exportação e exclusão de conta/dados.
-- [ ] Definir política de retenção e controles de acesso.
-- [ ] Migrar tarefas, materiais e progresso do localStorage para persistência autenticada.
+## Etapa 2 — Contas e segurança
+- [ ] Verificação e recuperação de e-mail.
+- [ ] Gestão de sessões e controles adicionais de autenticação.
+- [ ] Exclusão/exportação de dados testada ponta a ponta.
+- [ ] Limites de abuso e monitoramento reforçados.
+- [ ] Revisão de segurança independente.
+- [ ] Revisão LGPD e proteção de crianças e adolescentes.
 
-## Etapa 3 — Ciclo de aprendizagem
-- [ ] Disciplinas, assuntos e habilidades.
-- [ ] Tutor guiado com contexto compartilhado.
-- [ ] Banco de questões associadas a habilidades.
-- [ ] Registro de tentativas e feedback.
+## Etapa 3 — Núcleo pedagógico
+- [ ] Perfil acadêmico e etapa escolar.
+- [ ] Disciplinas, tópicos e habilidades curriculares.
+- [ ] Banco de questões associado a habilidades.
+- [ ] Tentativas, feedback e caderno de erros.
 - [ ] Diagnóstico com evidências e confiança.
-- [ ] Estimativa de domínio e histórico de evolução.
-- [ ] Revisão espaçada e caderno de erros.
+- [ ] Estimativa de domínio por habilidade.
+- [ ] Revisão espaçada adaptativa.
+- [ ] Percursos personalizados de aprendizagem.
 
-## Etapa 4 — Materiais inteligentes
-- [ ] Upload privado de PDF e imagens.
-- [ ] Extração de texto com validação e limites.
-- [ ] Sugestão de conceitos e habilidades.
-- [ ] Confirmação/correção pelo estudante.
-- [ ] Geração de percursos a partir de avaliações e materiais.
+## Etapa 4 — Materiais inteligentes e IA
+- [ ] Upload privado PDF/imagem via R2.
+- [ ] Extração de texto e validação de arquivos.
+- [ ] Sugestão de conceitos e habilidades a partir de materiais.
+- [ ] Tutor contextualizado com materiais e histórico.
+- [ ] Saídas estruturadas validadas e prompts versionados.
+- [ ] Avaliação da qualidade pedagógica e proteção contra alucinações.
 
-## Etapa 5 — Piloto controlado
-- [ ] Testes de segurança e privacidade.
-- [ ] Testes pedagógicos com casos revisados.
-- [ ] Acessibilidade e testes em dispositivos.
-- [ ] Revisão de consentimento e participação de responsável quando aplicável.
-- [ ] Monitoramento, suporte e plano de incidentes.
+## Etapa 5 — Piloto
+- [ ] Testes automatizados unitários, integração e ponta a ponta.
+- [ ] Testes de segurança, acessibilidade e dispositivos.
+- [ ] Política de privacidade, suporte e incidentes.
+- [ ] Piloto controlado após autorizações e revisão necessárias.
 
 ## Critério de beta
 
-O beta só será anunciado quando autenticação, isolamento de dados, exclusão, fluxo de aprendizagem, validação das respostas da IA, observabilidade e testes essenciais estiverem funcionando. O cronograma será estimado após a validação técnica das etapas iniciais.
+Não anunciar beta público antes de autenticação e isolamento testados, exclusão/exportação, fluxo pedagógico validado, segurança, privacidade, monitoramento e testes essenciais.
