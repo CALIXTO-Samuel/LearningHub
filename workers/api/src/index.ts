@@ -84,6 +84,28 @@ async function route(request:Request,env:Env):Promise<Response> {
   const user=await authenticate(request,env);
   if(!user)return response({error:"Sessão inválida ou expirada."},401);
   if(request.method==="GET"&&path==="/auth/me")return response({user:{id:user.id,email:user.email,name:user.display_name}});
+  if(path==="/sync"&&request.method==="GET") {
+    const [tasks,materials]=await Promise.all([
+      env.DB.prepare("SELECT id,title,subject,due,done FROM tasks WHERE user_id=? ORDER BY created_at DESC").bind(user.id).all(),
+      env.DB.prepare("SELECT id,title,body,created_at FROM materials WHERE user_id=? ORDER BY created_at DESC").bind(user.id).all()
+    ]);
+    return response({tasks:tasks.results.map((t:any)=>({...t,done:Boolean(t.done)})),materials:materials.results});
+  }
+  if(path==="/sync"&&request.method==="PUT") {
+    let data:Record<string,unknown>;try{data=await body(request)}catch{return response({error:"Dados inválidos."},400)}
+    const tasks=Array.isArray(data.tasks)?data.tasks.slice(0,300):[];
+    const materials=Array.isArray(data.materials)?data.materials.slice(0,300):[];
+    if(tasks.some((t:any)=>!t||typeof t.title!=="string"||typeof t.subject!=="string"||typeof t.due!=="string"||typeof t.done!=="boolean")||
+       materials.some((m:any)=>!m||typeof m.title!=="string"||typeof (m.text??m.body)!=="string"))return response({error:"Formato de sincronização inválido."},400);
+    const statements:D1PreparedStatement[]=[
+      env.DB.prepare("DELETE FROM tasks WHERE user_id=?").bind(user.id),
+      env.DB.prepare("DELETE FROM materials WHERE user_id=?").bind(user.id)
+    ];
+    for(const t of tasks)statements.push(env.DB.prepare("INSERT INTO tasks(id,user_id,title,subject,due,done) VALUES(?,?,?,?,?,?)").bind(str(t.id,80)||id(),user.id,str(t.title,180),str(t.subject,80),str(t.due,40),t.done?1:0));
+    for(const m of materials)statements.push(env.DB.prepare("INSERT INTO materials(id,user_id,title,body) VALUES(?,?,?,?)").bind(str(m.id,80)||id(),user.id,str(m.title,180),str(m.text??m.body,20000)));
+    await env.DB.batch(statements);
+    return response({ok:true});
+  }
   if(request.method==="DELETE"&&path==="/account") {
     await env.DB.prepare("DELETE FROM users WHERE id=?").bind(user.id).run();
     return response({ok:true});
