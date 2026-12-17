@@ -4,27 +4,34 @@ O roadmap descreve entregas verificáveis. Uma etapa só muda para concluída de
 
 ## Etapa 0 — Fundação
 - [x] Criar repositório independente.
-- [x] Registrar visão, princípios e arquitetura inicial.
-- [x] Criar scaffold web inicial.
-- [ ] Instalar dependências e validar build, lint e tipos.
-- [ ] Configurar CI.
+- [x] Registrar visão, princípios, arquitetura inicial e roadmap.
+- [x] Criar aplicação web Next.js.
+- [x] Criar interface responsiva e navegação principal.
+- [ ] Validar build, lint e tipos em ambiente de execução.
+- [ ] Configurar CI e confirmar execução bem-sucedida.
 
-## Etapa 1 — Base segura
+## Etapa 1 — Protótipo de aprendizagem
+- [x] Painel inicial e navegação entre áreas.
+- [x] Organização local: criar, concluir e excluir tarefas.
+- [x] Biblioteca local de anotações.
+- [x] Questões demonstrativas com feedback.
+- [x] Revisão demonstrativa com cartões.
+- [x] Painel de progresso baseado em dados locais.
+- [x] Interface de tutor com indicação explícita de integração pendente.
+
+## Etapa 2 — Base segura e persistência
 - [ ] Definir autenticação e sessões.
 - [ ] Definir PostgreSQL, migrações e modelo inicial.
-- [ ] Implementar perfil acadêmico e isolamento de dados por usuário.
+- [ ] Implementar perfil acadêmico.
+- [ ] Implementar isolamento de dados por usuário.
 - [ ] Implementar exportação e exclusão de conta/dados.
 - [ ] Definir política de retenção e controles de acesso.
-
-## Etapa 2 — Espaço do estudante
-- [ ] Painel e navegação responsiva.
-- [ ] Disciplinas, assuntos e habilidades.
-- [ ] Agenda, tarefas e objetivos.
-- [ ] Biblioteca de materiais e anotações.
+- [ ] Migrar tarefas, materiais e progresso do localStorage para persistência autenticada.
 
 ## Etapa 3 — Ciclo de aprendizagem
+- [ ] Disciplinas, assuntos e habilidades.
 - [ ] Tutor guiado com contexto compartilhado.
-- [ ] Atividades e questões associadas a habilidades.
+- [ ] Banco de questões associadas a habilidades.
 - [ ] Registro de tentativas e feedback.
 - [ ] Diagnóstico com evidências e confiança.
 - [ ] Estimativa de domínio e histórico de evolução.
