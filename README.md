@@ -1,84 +1,54 @@
 # LearningHub
 
-Plataforma integrada de aprendizagem para estudantes do 9º ano e do Ensino Médio.
+Plataforma web integrada de aprendizagem para estudantes do 9º ano e do Ensino Médio.
 
-O LearningHub combina organização dos estudos, materiais, tutoria guiada, prática por habilidades, revisão e acompanhamento de domínio em uma única experiência. Não é uma coleção de chatbots independentes: os módulos compartilham o mesmo contexto acadêmico e o mesmo histórico de aprendizagem.
+## O que existe nesta versão
 
-## Estado do projeto
+A versão 0.2.0 entrega uma interface web responsiva e um protótipo funcional de navegação e interações locais:
 
-**Fase:** fundação do produto  
-**Versão:** 0.1.0  
-**Status:** scaffold inicial; ainda não é um produto funcional nem está pronto para uso com estudantes.
+- Painel inicial com tarefas e atalhos.
+- Organização de tarefas: criar, concluir e excluir.
+- Biblioteca de anotações: salvar, buscar e excluir.
+- Prática com questões demonstrativas e feedback.
+- Revisão com cartões de pergunta e resposta.
+- Área de tutor com interface de conversa demonstrativa.
+- Painel de progresso baseado nas atividades locais.
+- Preferências para limpar os dados locais.
 
-## Princípios
+**Importante:** os dados desta demonstração são guardados no armazenamento local do navegador. Ainda não há conta, sincronização, banco de dados, upload de PDFs/imagens nem respostas reais de IA. A interface do tutor deixa essa limitação explícita. Não use dados pessoais sensíveis nesta versão.
 
-- Aprendizagem antes de respostas prontas: explicar, orientar, praticar e verificar compreensão.
-- Progresso baseado em evidências: tentativas, respostas, erros e revisões alimentam o diagnóstico.
-- Um único perfil acadêmico e um histórico compartilhado.
-- O estudante pode consultar, corrigir e excluir seus dados.
-- IA como apoio pedagógico, com incerteza explícita e possibilidade de revisão humana.
-- Acessibilidade, privacidade e segurança desde a arquitetura.
+## Executar localmente
 
-## Módulos planejados
-
-- **Meu espaço:** painel, objetivos e percurso de aprendizagem.
-- **Organização:** agenda, tarefas e planejamento.
-- **Biblioteca:** materiais, arquivos, anotações e fontes.
-- **Tutor:** explicações e orientação socrática.
-- **Praticar:** exercícios, desafios e atividades interativas.
-- **Domínio:** habilidades, diagnóstico, lacunas e evolução.
-- **Revisar:** revisões espaçadas, flashcards e caderno de erros.
-
-## Tecnologia inicial
-
-- Next.js App Router, React e TypeScript.
-- PostgreSQL como banco relacional.
-- Camada de acesso a dados e autenticação a definir e validar antes de produção.
-- Provedores de IA isolados atrás de uma interface de serviço; nenhuma chave de API no navegador ou no repositório.
-- Testes automatizados e integração contínua.
-
-A arquitetura detalhada e as decisões pendentes estão em [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-
-## Requisitos
-
-- Node.js 20.9 ou superior.
-- npm.
-- PostgreSQL para os recursos persistentes (a integração será implementada em uma etapa posterior).
-
-## Desenvolvimento
+Requisitos: Node.js 20.9+ e npm.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Abra http://localhost:3000.
-
-Comandos disponíveis:
+Acesse http://localhost:3000.
 
 ```bash
-npm run dev
-npm run build
-npm run start
 npm run lint
 npm run typecheck
+npm run build
 ```
 
-## Configuração
+## Arquitetura e próximos passos
 
-Copie `.env.example` para `.env.local quando as integrações forem implementadas. Nunca publique credenciais, tokens ou chaves de API.
-
-## Roadmap
-
-Consulte [docs/ROADMAP.md](docs/ROADMAP.md). As etapas serão consideradas concluídas somente após implementação e testes.
-
-## Privacidade e segurança
-
-O público inclui adolescentes. Antes de qualquer piloto com estudantes, será necessário implementar controles de acesso, minimização de dados, exclusão/exportação, retenção definida, proteção de arquivos e revisão de privacidade e consentimento com participação de responsável quando aplicável. Consulte [docs/SECURITY-PRIVACY.md](docs/SECURITY-PRIVACY.md).
+- [Arquitetura](docs/ARCHITECTURE.md)
+- [Roadmap](docs/ROADMAP.md)
+- [Segurança e privacidade](docs/SECURITY-PRIVACY.md)
 
 ## Changelog
 
-### 0.1.0 — Fundação
+### 0.2.0
+- Substituída a página institucional por um painel de aprendizagem responsivo.
+- Implementadas interações locais para tarefas, anotações, questões, cartões e progresso.
+- Criada navegação entre áreas do produto.
+- Indicadas explicitamente as integrações ainda pendentes.
+
+### 0.1.0
 - Criado o repositório independente.
 - Definida a visão inicial, princípios, arquitetura-alvo e roadmap.
-- Criado o esqueleto inicial da aplicação Next.js.
+- Criado o scaffold inicial da aplicação Next.js.
