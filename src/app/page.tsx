@@ -141,6 +141,10 @@ function LearningDashboard() {
     if (!message) return;
     setChat(old => [...old, { role: "user", text: message }]);
     setChatInput("");
+    if (!getSessionToken()) {
+      setChat(old => [...old, { role:"assistant", text:"O tutor com inteligência artificial exige uma conta conectada e a configuração do serviço no servidor. Nesta demonstração, você pode explorar as questões e os cartões de revisão." }]);
+      return;
+    }
     try {
       const result = await apiRequest<{answer:string}>("/tutor", { method:"POST", body:JSON.stringify({message}) });
       setChat(old => [...old, { role:"assistant", text:result.answer }]);
