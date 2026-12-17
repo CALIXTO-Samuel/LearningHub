@@ -3,7 +3,8 @@ interface Env {
   FILES: R2Bucket;
   ALLOWED_ORIGINS: string;
   AI_API_KEY?: string;
-  AI_MODEL?: string;\n  REGISTRATION_ENABLED?: string;
+  AI_MODEL?: string;
+  REGISTRATION_ENABLED?: string;
 }
 type User = { id:string; email:string; display_name:string };
 const headers = { "content-type":"application/json; charset=utf-8", "cache-control":"no-store" };
@@ -57,7 +58,8 @@ async function authenticate(request:Request,env:Env) {
 async function route(request:Request,env:Env):Promise<Response> {
   const url=new URL(request.url), path=url.pathname.replace(/\\/$/,"")||"/";
   if(request.method==="GET"&&path==="/health")return response({ok:true,service:"learninghub-api"});
-  if(request.method==="POST"&&path==="/auth/register") {\n    if(env.REGISTRATION_ENABLED!=="true")return response({error:"O cadastro está temporariamente desativado enquanto a plataforma passa por revisão de segurança e privacidade."},403);
+  if(request.method==="POST"&&path==="/auth/register") {
+    if(env.REGISTRATION_ENABLED!=="true")return response({error:"O cadastro está temporariamente desativado enquanto a plataforma passa por revisão de segurança e privacidade."},403);
     let data:Record<string,unknown>; try{data=await body(request)}catch{return response({error:"Dados inválidos."},400)}
     const email=str(data.email,254).toLowerCase(),name=str(data.name,70),password=typeof data.password==="string"?data.password:"";
     if(!emailOk(email)||name.length<2||password.length<12||password.length>128)return response({error:"Informe nome, e-mail válido e senha com pelo menos 12 caracteres."},400);
