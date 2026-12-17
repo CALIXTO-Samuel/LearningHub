@@ -1,4 +1,4 @@
-const BASE_URL = (process.env.NEXT_PUBLIC_API_BASE_URL || "").replace(/\\/$/, "");
+const BASE_URL = (process.env.NEXT_PUBLIC_API_BASE_URL || "").replace(/\/$/, "");
 
 export function apiConfigured() { return BASE_URL.length > 0; }
 export function getSessionToken() {
