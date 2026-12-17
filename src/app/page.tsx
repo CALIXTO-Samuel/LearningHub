@@ -3,12 +3,12 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   Activity, ArrowRight, BookOpen, Brain, CalendarDays, Check, CheckCircle2,
-  ChevronRight, CircleHelp, Clock3, FileText, Flame, GraduationCap, Home,
+  ChevronRight, FileText, Flame, Home,
   Library, Menu, MessageCircle, Plus, Search, Send, Settings, Sparkles,
   Target, Trash2, Trophy, X, Zap
 } from "lucide-react";
 
-type Task = { id: string; title: string; subject: string; due: string; done: boolean };
+import AuthGate from "@/components/AuthGate";\nimport { apiRequest, getSessionToken } from "@/lib/api";\n\ntype Task = { id: string; title: string; subject: string; due: string; done: boolean };
 type Flashcard = { id: string; front: string; back: string; subject: string };
 
 const initialTasks: Task[] = [
@@ -43,11 +43,11 @@ function readStored<T,>(key: string, fallback: T): T {
   try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) as T : fallback; } catch { return fallback; }
 }
 
-export default function Home() {
+function LearningDashboard() {
   const [active, setActive] = useState("inicio");
   const [tasks, setTasks] = useState<Task[]>(initialTasks);
   const [cards, setCards] = useState<Flashcard[]>(initialCards);
-  const [loaded, setLoaded] = useState(false);
+  const [loaded, setLoaded] = useState(false);\n  const [remoteReady, setRemoteReady] = useState(false);
   const [newTask, setNewTask] = useState("");
   const [newSubject, setNewSubject] = useState("Matemática");
   const [newDue, setNewDue] = useState("Hoje");
@@ -70,16 +70,41 @@ export default function Home() {
   const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
-    setTasks(readStored("lh-tasks", initialTasks));
-    setCards(readStored("lh-cards", initialCards));
-    setMaterials(readStored("lh-materials", []));
-    setAnswers(readStored("lh-answers", []));
-    setLoaded(true);
+    let cancelled = false;
+    async function loadData() {
+      const localTasks = readStored("lh-tasks", initialTasks);
+      const localMaterials = readStored("lh-materials", []);
+      setTasks(localTasks);
+      setCards(readStored("lh-cards", initialCards));
+      setMaterials(localMaterials);
+      setAnswers(readStored("lh-answers", []));
+      if (getSessionToken()) {
+        try {
+          const remote = await apiRequest<{tasks:Task[];materials:{id:string;title:string;body:string;created_at:string}[]}>("/sync");
+          if (!cancelled) {
+            setTasks(remote.tasks);
+            setMaterials(remote.materials.map(m => ({id:m.id,title:m.title,text:m.body,date:new Date(m.created_at+"Z").toLocaleDateString("pt-BR")})));
+          }
+        } catch { /* Mantém os dados locais se a API estiver temporariamente indisponível. */ }
+      }
+      if (!cancelled) {
+        setLoaded(true);
+        setRemoteReady(Boolean(getSessionToken()));
+      }
+    }
+    void loadData();
+    return () => { cancelled = true; };
   }, []);
   useEffect(() => { if (loaded) localStorage.setItem("lh-tasks", JSON.stringify(tasks)); }, [tasks, loaded]);
   useEffect(() => { if (loaded) localStorage.setItem("lh-cards", JSON.stringify(cards)); }, [cards, loaded]);
   useEffect(() => { if (loaded) localStorage.setItem("lh-materials", JSON.stringify(materials)); }, [materials, loaded]);
-  useEffect(() => { if (loaded) localStorage.setItem("lh-answers", JSON.stringify(answers)); }, [answers, loaded]);
+  useEffect(() => { if (loaded) localStorage.setItem("lh-answers", JSON.stringify(answers)); }, [answers, loaded]);\n  useEffect(() => {
+    if (loaded && remoteReady && getSessionToken()) {
+      void apiRequest("/sync", { method: "PUT", body: JSON.stringify({ tasks, materials }) }).catch(() => {
+        // A cópia local permanece disponível se a conexão cair.
+      });
+    }
+  }, [tasks, materials, loaded, remoteReady]);
 
   const doneCount = tasks.filter(t => t.done).length;
   const progress = tasks.length ? Math.round(doneCount / tasks.length * 100) : 0;
@@ -106,10 +131,18 @@ export default function Home() {
     setQuestionIndex(i => (i + 1) % quiz.length);
     setSelected(null); setRevealed(false);
   }
-  function sendTutorMessage() {
-    if (!chatInput.trim()) return;
-    setChat(old => [...old, { role: "user", text: chatInput.trim() }, { role: "assistant", text: "Sua mensagem foi registrada nesta demonstração. Para responder com explicações personalizadas e consultar seus materiais, falta conectar o serviço de IA do LearningHub. Por enquanto, experimente formular a dúvida indicando o assunto, o que você já entendeu e em qual etapa ficou com dificuldade." }]);
+  async function sendTutorMessage() {
+    const message = chatInput.trim();
+    if (!message) return;
+    setChat(old => [...old, { role: "user", text: message }]);
     setChatInput("");
+    try {
+      const result = await apiRequest<{answer:string}>("/tutor", { method:"POST", body:JSON.stringify({message}) });
+      setChat(old => [...old, { role:"assistant", text:result.answer }]);
+    } catch (error) {
+      const explanation = error instanceof Error ? error.message : "O tutor não está disponível agora.";
+      setChat(old => [...old, { role:"assistant", text:explanation + " Você ainda pode usar as áreas de prática e revisão." }]);
+    }
   }
 
   const pageTitle = active === "inicio" ? "Seu espaço de aprendizagem" : currentNav;
@@ -151,3 +184,4 @@ export default function Home() {
     </div>
   );
 }
+\n\nexport default function Home() {\n  return <AuthGate><LearningDashboard /></AuthGate>;\n}\n
