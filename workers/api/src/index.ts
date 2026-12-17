@@ -22,7 +22,7 @@ async function digest(value:string) {
 }
 async function derive(password:string,salt:string) {
   const key=await crypto.subtle.importKey("raw",encoder.encode(password),"PBKDF2",false,["deriveBits"]);
-  const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:Uint8Array.from(atob(salt),c=>c.charCodeAt(0)),iterations:310000,hash:"SHA-256"},key,256);
+  const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:Uint8Array.from(atob(salt.replace(/-/g,"+").replace(/_/g,"/").padEnd(Math.ceil(salt.length/4)*4,"=")),c=>c.charCodeAt(0)),iterations:310000,hash:"SHA-256"},key,256);
   return b64(new Uint8Array(bits));
 }
 async function body(request:Request):Promise<Record<string,unknown>> {
