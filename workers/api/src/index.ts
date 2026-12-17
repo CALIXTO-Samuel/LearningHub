@@ -14,7 +14,7 @@ const response = (body:unknown,status=200) => new Response(JSON.stringify(body),
 const id = () => crypto.randomUUID();
 const b64 = (bytes:Uint8Array) => {
   let raw=""; bytes.forEach(b=>raw+=String.fromCharCode(b));
-  return btoa(raw).replace(/\\+/g,"-").replace(/\\//g,"_").replace(/=+$/g,"");
+  return btoa(raw).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/g,"");
 };
 async function digest(value:string) {
   const result=await crypto.subtle.digest("SHA-256",encoder.encode(value));
@@ -33,7 +33,7 @@ async function body(request:Request):Promise<Record<string,unknown>> {
   return value as Record<string,unknown>;
 }
 const str=(v:unknown,max:number)=>typeof v==="string"?v.trim().slice(0,max):"";
-const emailOk=(v:string)=>/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(v)&&v.length<=254;
+const emailOk=(v:string)=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)&&v.length<=254;
 async function limited(db:D1Database,key:string,max:number,seconds:number) {
   const now=Math.floor(Date.now()/1000);
   const row=await db.prepare("SELECT count,window_started_at FROM auth_rate_limits WHERE key=?").bind(key).first<{count:number;window_started_at:number}>();
@@ -51,12 +51,12 @@ async function session(userId:string,env:Env) {
   return token;
 }
 async function authenticate(request:Request,env:Env) {
-  const token=request.headers.get("Authorization")?.replace(/^Bearer\\s+/i,"");
+  const token=request.headers.get("Authorization")?.replace(/^Bearer\s+/i,"");
   if(!token||token.length>256)return null;
   return env.DB.prepare("SELECT u.id,u.email,u.display_name FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>datetime('now')").bind(await digest(token)).first<User>();
 }
 async function route(request:Request,env:Env):Promise<Response> {
-  const url=new URL(request.url), path=url.pathname.replace(/\\/$/,"")||"/";
+  const url=new URL(request.url), path=url.pathname.replace(/\/$/,"")||"/";
   if(request.method==="GET"&&path==="/health")return response({ok:true,service:"learninghub-api"});
   if(request.method==="POST"&&path==="/auth/register") {
     if(env.REGISTRATION_ENABLED!=="true")return response({error:"O cadastro está temporariamente desativado enquanto a plataforma passa por revisão de segurança e privacidade."},403);
@@ -79,7 +79,7 @@ async function route(request:Request,env:Env):Promise<Response> {
     return response({token:await session(found.id,env),user:{id:found.id,email:found.email,name:found.display_name}});
   }
   if(request.method==="POST"&&path==="/auth/logout") {
-    const token=request.headers.get("Authorization")?.replace(/^Bearer\\s+/i,"");
+    const token=request.headers.get("Authorization")?.replace(/^Bearer\s+/i,"");
     if(token)await env.DB.prepare("DELETE FROM sessions WHERE token_hash=?").bind(await digest(token)).run();
     return response({ok:true});
   }
@@ -123,7 +123,7 @@ async function route(request:Request,env:Env):Promise<Response> {
     const taskId=id();await env.DB.prepare("INSERT INTO tasks(id,user_id,title,subject,due) VALUES(?,?,?,?,?)").bind(taskId,user.id,title,subject,due).run();
     return response({task:{id:taskId,title,subject,due,done:false}},201);
   }
-  const task=path.match(/^\\/tasks\\/([\\w-]+)$/);
+  const task=path.match(/^\/tasks\/([\w-]+)$/);
   if(task&&request.method==="PATCH") {
     let data:Record<string,unknown>;try{data=await body(request)}catch{return response({error:"Dados inválidos."},400)}
     if(typeof data.done!=="boolean")return response({error:"Estado inválido."},400);
@@ -145,7 +145,7 @@ async function route(request:Request,env:Env):Promise<Response> {
     const materialId=id();await env.DB.prepare("INSERT INTO materials(id,user_id,title,body) VALUES(?,?,?,?)").bind(materialId,user.id,title,content).run();
     return response({material:{id:materialId,title,body:content}},201);
   }
-  const material=path.match(/^\\/materials\\/([\\w-]+)$/);
+  const material=path.match(/^\/materials\/([\w-]+)$/);
   if(material&&request.method==="DELETE") {
     const result=await env.DB.prepare("DELETE FROM materials WHERE id=? AND user_id=?").bind(material[1],user.id).run();
     return result.meta.changes?response({ok:true}):response({error:"Material não encontrado."},404);
