@@ -1,0 +1,15 @@
+name = "learninghub-api"
+main = "src/index.ts"
+compatibility_date = "2026-12-16"
+compatibility_flags = ["nodejs_compat"]
+[vars]
+APP_NAME = "LearningHub"
+ALLOWED_ORIGINS = "https://calixto-samuel.github.io,http://localhost:3000"
+[[d1_databases]]
+binding = "DB"
+database_name = "learninghub"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "learninghub-private-files"
