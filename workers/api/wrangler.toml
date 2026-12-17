@@ -3,7 +3,8 @@ main = "src/index.ts"
 compatibility_date = "2026-12-16"
 compatibility_flags = ["nodejs_compat"]
 [vars]
-APP_NAME = "LearningHub"\nREGISTRATION_ENABLED = "false"
+APP_NAME = "LearningHub"
+REGISTRATION_ENABLED = "false"
 ALLOWED_ORIGINS = "https://calixto-samuel.github.io,http://localhost:3000"
 [[d1_databases]]
 binding = "DB"
