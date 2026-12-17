@@ -8,7 +8,10 @@ import {
   Target, Trash2, Trophy, X, Zap
 } from "lucide-react";
 
-import AuthGate from "@/components/AuthGate";\nimport { apiRequest, getSessionToken } from "@/lib/api";\n\ntype Task = { id: string; title: string; subject: string; due: string; done: boolean };
+import AuthGate from "@/components/AuthGate";
+import { apiRequest, getSessionToken } from "@/lib/api";
+
+type Task = { id: string; title: string; subject: string; due: string; done: boolean };
 type Flashcard = { id: string; front: string; back: string; subject: string };
 
 const initialTasks: Task[] = [
@@ -47,7 +50,8 @@ function LearningDashboard() {
   const [active, setActive] = useState("inicio");
   const [tasks, setTasks] = useState<Task[]>(initialTasks);
   const [cards, setCards] = useState<Flashcard[]>(initialCards);
-  const [loaded, setLoaded] = useState(false);\n  const [remoteReady, setRemoteReady] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const [remoteReady, setRemoteReady] = useState(false);
   const [newTask, setNewTask] = useState("");
   const [newSubject, setNewSubject] = useState("Matemática");
   const [newDue, setNewDue] = useState("Hoje");
@@ -98,7 +102,8 @@ function LearningDashboard() {
   useEffect(() => { if (loaded) localStorage.setItem("lh-tasks", JSON.stringify(tasks)); }, [tasks, loaded]);
   useEffect(() => { if (loaded) localStorage.setItem("lh-cards", JSON.stringify(cards)); }, [cards, loaded]);
   useEffect(() => { if (loaded) localStorage.setItem("lh-materials", JSON.stringify(materials)); }, [materials, loaded]);
-  useEffect(() => { if (loaded) localStorage.setItem("lh-answers", JSON.stringify(answers)); }, [answers, loaded]);\n  useEffect(() => {
+  useEffect(() => { if (loaded) localStorage.setItem("lh-answers", JSON.stringify(answers)); }, [answers, loaded]);
+  useEffect(() => {
     if (loaded && remoteReady && getSessionToken()) {
       void apiRequest("/sync", { method: "PUT", body: JSON.stringify({ tasks, materials }) }).catch(() => {
         // A cópia local permanece disponível se a conexão cair.
@@ -184,4 +189,8 @@ function LearningDashboard() {
     </div>
   );
 }
-\n\nexport default function Home() {\n  return <AuthGate><LearningDashboard /></AuthGate>;\n}\n
+
+
+export default function Home() {
+  return <AuthGate><LearningDashboard /></AuthGate>;
+}
